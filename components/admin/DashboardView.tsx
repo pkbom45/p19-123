@@ -17,6 +17,7 @@ import { BookingTicketsPanel } from "@/components/admin/booking-tickets-panel";
 import { UsersPanel } from "@/components/admin/users-panel";
 import { ResourcePanels } from "@/components/admin/ResourcePanels";
 import { DASHBOARD_GROUPS, type DashboardSection } from "@/components/admin/nav";
+import { LogoutButton } from "@/components/site/logout-button";
 
 const ACTIVE: React.CSSProperties = { background: C.navy, color: "#fff" };
 const IDLE: React.CSSProperties = { color: C.navy };
@@ -81,6 +82,12 @@ export function DashboardView({ section }: { section: DashboardSection }) {
                         </Link>
                       );
                     })}
+                    {/* ปุ่มออกจากระบบ — ใต้รายการของหมวด admin */}
+                    {g.key === "admin" && (
+                      <div className="mt-1 border-t pt-1.5" style={{ borderColor: "var(--line)" }}>
+                        <LogoutButton variant="menu" />
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
