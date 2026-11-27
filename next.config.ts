@@ -4,6 +4,8 @@ import { BASE_PATH } from "./lib/api";
 const nextConfig: NextConfig = {
   /** dev: ไม่มี basePath (localhost:3000) · Docker production: /p19-123 (https://p19avenue.com/p19-123) */
   basePath: BASE_PATH || undefined,
+  /** dev เท่านั้น — อนุญาตเข้าผ่าน IP วง LAN (มือถือ/เครื่องอื่น) ไม่งั้น Next บล็อก _next/hmr + assets */
+  allowedDevOrigins: ["10.1.255.95"],
   /** Docker: build แบบ standalone (คัดเฉพาะไฟล์ที่รันจริงลง image) */
   output: "standalone",
   /** ไม่ประกาศ X-Powered-By: Next.js */
