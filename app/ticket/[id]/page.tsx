@@ -5,6 +5,9 @@ import { getTicketCode, hoursToRange, type TicketBooking } from "@/lib/ticket";
 
 export const dynamic = "force-dynamic";
 
+/** หน้าตั๋วส่วนตัว (มีชื่อ/เบอร์ลูกค้า) — ห้าม Google จัดทำดัชนี */
+export const metadata = { robots: { index: false, follow: false } };
+
 /**
  * หน้าตั๋วออนไลน์ (public) — /ticket/<bookingId>
  * พอร์ตจาก p19-arena: /ticket/[id] — ลูกค้าเปิดลิงก์นี้เพื่อดู/บันทึกภาพตั๋วเอง

@@ -1,5 +1,5 @@
 import { getDb, transaction } from "../../../db";
-import { getUserId } from "../../../lib/current-user";
+import { resolveUserId } from "../../../lib/current-user";
 import { del as deleteSlip, get as getSlip, put as putSlip } from "../../../lib/storage";
 import { DEFAULT_CONFIG, quote, validateSelection, validateConfig, validDate, type Config } from "../../../lib/booking";
 
@@ -19,7 +19,11 @@ function config(): Config {
 
 async function handle(req: Request) {
   const db = getDb();
-  const uid = getUserId();
+  // ตัวตนต่อผู้ใช้: session (ถ้าล็อกอิน) หรือ guest id จากคุกกี้ — ไม่มีทั้งคู่ = 401
+  // (เดิมใช้ "local-user" คงที่ → ทุกคนเห็นการจอง/สลิปของกันและกัน)
+  const identity = resolveUserId(req);
+  if (!identity) return json({ error: "ไม่พบตัวตนผู้ใช้ — เปิดหน้าเว็บอย่างน้อยหนึ่งครั้งก่อนใช้งาน" }, 401);
+  const uid = identity.id;
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\//, "").split("/");
 

@@ -2,6 +2,9 @@ import { LpHeader } from "@/components/site/lp-header";
 import { LpFooter } from "@/components/site/lp-footer";
 import "../landing.css";
 
+/** พื้นที่สมาชิก (ข้อมูลส่วนตัว) — ห้าม Google จัดทำดัชนี */
+export const metadata = { robots: { index: false, follow: false } };
+
 /** Shell ของพื้นที่สมาชิก (/member/**) — navbar/footer ชุดเดียวกับทุกหน้า + โทนสีตามธีม */
 export default function MemberLayout({ children }: { children: React.ReactNode }) {
   return (

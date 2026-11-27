@@ -1,0 +1,30 @@
+# 123 Pickleball Court (p19-123) — web + SQLite
+# รัน: cp .env.example .env (ถ้ามี) → docker compose up -d --build
+services:
+  web:
+    build: .
+    image: p19-123:latest
+    container_name: p19-123
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    ports:
+      - "3000:3000"
+    volumes:
+      # ฐานข้อมูล SQLite (data/app.db) + รูปสลิป — ต้องคงอยู่ข้าม restart/rebuild
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 25s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

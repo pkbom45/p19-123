@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.gitignore
+data
+.env
+.env.*
+!.env.example
+.sites-runtime
+*.log
+tsconfig.tsbuildinfo
+Dockerfile
+docker-compose.yml
+README.md
