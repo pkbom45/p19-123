@@ -1,5 +1,7 @@
 "use client";
 
+import { apiUrl } from "@/lib/api";
+
 /**
  * Error boundary ระดับ root — แสดงเมื่อ error หลุดจากทุก layout
  * (ใช้ inline style เพราะ layout/globals.css จะไม่ถูกเรนเดอร์ในเคสนี้)
@@ -26,7 +28,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               ลองอีกครั้ง
             </button>
             <a
-              href="/"
+              href={apiUrl("/")}
               style={{ background: "#e6f1f7", color: "#15334d", borderRadius: 10, padding: "10px 18px", fontSize: 14, fontWeight: 700, textDecoration: "none" }}
             >
               กลับหน้าหลัก

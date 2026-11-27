@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BASE_PATH } from "@/lib/api";
 
 /** Start the LINE Login (OAuth) flow. `?next=` controls where to return after success. */
 export async function GET(request: Request) {
@@ -12,7 +13,7 @@ export async function GET(request: Request) {
   const authorize = new URL("https://access.line.me/oauth2/v2.1/authorize");
   authorize.searchParams.set("response_type", "code");
   authorize.searchParams.set("client_id", channelId);
-  authorize.searchParams.set("redirect_uri", `${origin}/api/line-callback`);
+  authorize.searchParams.set("redirect_uri", `${origin}${BASE_PATH}/api/line-callback`);
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("scope", "profile openid");
   const response = NextResponse.redirect(authorize.toString());

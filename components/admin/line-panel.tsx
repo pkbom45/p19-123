@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { api, Badge, Btn, Card, Empty, Field, Input } from "./ui";
+import { absoluteUrl } from "@/lib/api";
 
 type LineLoginStatus = {
   ready: boolean;
@@ -61,8 +62,7 @@ export function LinePanel() {
       : login.env.channelId || login.saved.channelId
         ? { tone: "red", text: "● ยังไม่ครบ — login ไม่ได้" }
         : { tone: "soft", text: "○ ยังไม่ตั้งค่า" };
-  const origin = typeof window === "undefined" ? "" : window.location.origin;
-  const redirectUri = `${origin}${login?.redirectUri ?? "/api/line-callback"}`;
+  const redirectUri = absoluteUrl(login?.redirectUri ?? "/api/line-callback");
 
   async function saveLogin() {
     setBusy(true); setError(""); setNote("");

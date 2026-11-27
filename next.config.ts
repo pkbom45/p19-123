@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import { BASE_PATH } from "./lib/api";
 
 const nextConfig: NextConfig = {
+  /** เสิร์ฟภายใต้ subpath — https://p19avenue.com/p19-123 (Next prefix Link/router/_next ให้เอง) */
+  basePath: BASE_PATH,
   /** Docker: build แบบ standalone (คัดเฉพาะไฟล์ที่รันจริงลง image) */
   output: "standalone",
   /** ไม่ประกาศ X-Powered-By: Next.js */

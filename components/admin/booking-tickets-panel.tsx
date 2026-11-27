@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { RefreshCw, Ticket } from "lucide-react";
 import { api, Btn, C, Card, Empty } from "./ui";
+import { absoluteUrl } from "@/lib/api";
 import { BookingTicketCard } from "./booking-ticket";
 import { getTicketCode, hoursToRange, type TicketBooking } from "@/lib/ticket";
 
@@ -119,7 +120,7 @@ export function BookingTicketsPanel() {
 
   /** คัดลอกลิงก์หน้าตั๋วออนไลน์ (/ticket/<id>) ให้ลูกค้าเปิดดู/บันทึกภาพเอง */
   async function copyLink(ticket: TicketBooking) {
-    const url = `${window.location.origin}/ticket/${ticket.id}`;
+    const url = absoluteUrl(`/ticket/${ticket.id}`);
     try {
       await navigator.clipboard.writeText(url);
       setError("");

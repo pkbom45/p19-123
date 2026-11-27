@@ -52,7 +52,7 @@ export function MemberBookings() {
         <div className="rounded-2xl border border-dashed bg-white/60 py-12 text-center" style={{ borderColor: "var(--line)" }}>
           <Ticket className="mx-auto mb-3 h-9 w-9" style={{ color: "var(--muted)" }} />
           <p className="text-sm" style={{ color: "var(--muted)" }}>
-            ยังไม่มีการจอง — <a href="/book" className="font-medium underline" style={{ color: "var(--navy)" }}>จองสนาม</a>
+            ยังไม่มีการจอง — <a href={apiUrl("/book")} className="font-medium underline" style={{ color: "var(--navy)" }}>จองสนาม</a>
           </p>
         </div>
       ) : (

@@ -1,22 +1,23 @@
 import { ArrowUpRight } from "lucide-react";
 import { LpBrand } from "@/components/site/lp-brand";
+import { apiUrl } from "@/lib/api";
 
 /** Footer สไตล์หน้าแรก (landing) — ใช้ให้ /book กลมกลืนกับ / */
 export function LpFooter() {
   return (
     <footer className="lp-footer lp-wrap">
       <div>
-        <a href="/">
+        <a href={apiUrl("/")}>
           <LpBrand />
         </a>
         <p>PLAY. CONNECT. REPEAT.</p>
       </div>
       <div>
-        <a href="/#courts">สนามของเรา</a>
-        <a href="/#rates">ราคาและโปรโมชั่น</a>
-        <a href="/#visit">การเดินทาง</a>
-        <a href="/dashboard">แอดมิน</a>
-        <a href="/book">
+        <a href={apiUrl("/#courts")}>สนามของเรา</a>
+        <a href={apiUrl("/#rates")}>ราคาและโปรโมชั่น</a>
+        <a href={apiUrl("/#visit")}>การเดินทาง</a>
+        <a href={apiUrl("/dashboard")}>แอดมิน</a>
+        <a href={apiUrl("/book")}>
           ระบบจองสนาม <ArrowUpRight size={13} />
         </a>
       </div>
