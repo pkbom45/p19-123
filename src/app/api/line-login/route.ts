@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("scope", "profile openid");
   const response = NextResponse.redirect(authorize.toString());
-  const cookieOptions = { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" as const, path: "/", maxAge: 600 };
+  const cookieOptions = { httpOnly: true, secure: process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "0", sameSite: "lax" as const, path: "/", maxAge: 600 };
   response.cookies.set("line_oauth_state", state, cookieOptions);
   response.cookies.set("line_oauth_next", next, cookieOptions);
   return response;

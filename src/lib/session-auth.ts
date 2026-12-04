@@ -67,10 +67,15 @@ export function readSessionToken(token: string | undefined): SessionPayload | nu
   }
 }
 
+/** secure cookie = production + ไม่ได้ปิดผ่าน COOKIE_SECURE=0 (เครื่อง test ที่ http:// ใช้) */
+function cookieSecure(): boolean {
+  return process.env.NODE_ENV === "production" && process.env.COOKIE_SECURE !== "0";
+}
+
 export function setSessionCookie(response: NextResponse, subject: string): void {
   response.cookies.set(CUSTOMER_SESSION_COOKIE, createSessionToken(subject), {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: cookieSecure(),
     sameSite: "strict",
     path: "/",
     maxAge: SESSION_MAX_AGE_SECONDS,
@@ -80,7 +85,7 @@ export function setSessionCookie(response: NextResponse, subject: string): void 
 export function clearSessionCookie(response: NextResponse): void {
   response.cookies.set(CUSTOMER_SESSION_COOKIE, "", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: cookieSecure(),
     sameSite: "strict",
     path: "/",
     maxAge: 0,
