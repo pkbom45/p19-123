@@ -8,7 +8,7 @@ import {SITE,breadcrumbSchema} from '@/lib/seo';
 import {apiUrl} from '@/lib/api';
 import './landing.css';
 const photos=[{src:'/images/court-interior.webp',label:'ON THE COURT',alt:'ภาพจำลองสนามในร่มและผู้เล่นพิคเคิลบอล'},{src:'/images/court-day.webp',label:'A PLACE TO CONNECT',alt:'ภาพจำลองด้านหน้าสนาม 123 Pickleball กลางวัน'},{src:'/images/court-night.webp',label:'AFTER HOURS',alt:'ภาพจำลองสนามช่วงเย็น'}];
-function Brand(){return <span className="lp-brand"><b>123<span>●</span></b><span>PICKLEBALL COURT<small>P19 AVENUE · BANGKOK</small></span></span>}
+function Brand(){return <span className="lp-brand"><img src="/picture/123PKB-Logo-09.png" alt="123 Pickleball Court — P19 Avenue Bangkok" className="h-30 w-auto object-contain"/></span>}
 const fmt=(s:string)=>{const d=new Date(s+'T12:00:00Z');return `${d.getUTCDate()} ${['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'][d.getUTCMonth()]} ${d.getUTCFullYear()+543}`;};
 export default function Landing(){const [menu,setMenu]=useState(false),[slide,setSlide]=useState(0),[zoom,setZoom]=useState<number|null>(null),[cfg,setCfg]=useState(DEFAULT_CONFIG);
 useEffect(()=>{fetch(apiUrl('/api/config')).then(r=>r.ok?r.json():null).then((d:any)=>{if(d?.config)setCfg(d.config);}).catch(()=>{});},[]);

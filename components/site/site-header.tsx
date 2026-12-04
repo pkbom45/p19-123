@@ -21,13 +21,11 @@ export function SiteHeader({ showLogout = true }: { showLogout?: boolean } = {})
       <div className="mx-auto w-full max-w-2xl px-4 py-3">
         <div className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500">
-              <span className="text-sm font-black italic text-white">123</span>
-            </span>
-            <span>
-              <span className="block text-base font-bold leading-tight text-slate-900">123 Pickleball</span>
-              <span className="block text-[11px] leading-tight text-slate-500">P19 Avenue · จองสนามออนไลน์</span>
-            </span>
+            <img
+              src="/picture/123PKB-Logo-09.png"
+              alt="123 Pickleball — P19 Avenue"
+              className="h-30 w-auto object-contain"
+            />
           </Link>
           <div className="flex items-center gap-2">
             <Link
