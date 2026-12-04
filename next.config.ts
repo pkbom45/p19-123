@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { BASE_PATH } from "./lib/api";
+import { BASE_PATH } from "./src/lib/api";
 
 const nextConfig: NextConfig = {
   /** dev: ไม่มี basePath (localhost:3000) · Docker production: /p19-123 (https://p19avenue.com/p19-123) */
