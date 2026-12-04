@@ -11,18 +11,19 @@ services:
     environment:
       NODE_ENV: production
       PORT: "3000"
-      # โดเมนจริง (sitemap/OG/canonical) + subpath ที่เสิร์ฟ
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://p19avenue.com/p19-123}
-      NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-/p19-123}
-      # next-auth v4 — ต้องมี subpath เพื่อให้ redirect_uri ตรงกับ Google Console
-      NEXTAUTH_URL: ${NEXTAUTH_URL:-https://p19avenue.com/p19-123}
+      # โดเมนจริง (sitemap/OG/canonical) — live รันที่ root (ไม่มี subpath)
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://p19avenue.com}
+      # live ที่ root — ไม่มี basePath (ให้เหมือน test บน Windows)
+      NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
+      # next-auth v4 — redirect_uri ต้องอัปเดตใน Google Console เป็น /api/auth/...
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-https://p19avenue.com}
     ports:
       - "3000:3000"
     volumes:
       # ฐานข้อมูล SQLite (data/app.db) + รูปสลิป — ต้องคงอยู่ข้าม restart/rebuild
       - ./data:/app/data
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/p19-123/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 3
